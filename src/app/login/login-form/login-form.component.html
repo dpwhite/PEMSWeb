@@ -1,0 +1,58 @@
+<form
+  class="login-form"
+  [formGroup]="loginForm"
+  (ngSubmit)="onSubmit()"
+  (keyup.enter)="onSubmit()"
+>
+  <h1 class="mat-display-1">Sign In</h1>
+  <mat-form-field class="login-field">
+    <input type="text" placeholder="User Name" matInput formControlName="userName" />
+  </mat-form-field>
+  <mat-error *ngIf="userName?.touched && userName?.invalid">{{
+    getErrorMessage()
+  }}</mat-error>
+  <mat-form-field class="login-field shift-right">
+    <input
+      type="password"
+      matInput
+      placeholder="Password"
+      formControlName="password"
+    />
+  </mat-form-field>
+  <mat-error *ngIf="password?.touched && password?.invalid">{{
+    getErrorMessage()
+  }}</mat-error>
+  <mat-error *ngIf="loginFailed"> Invalid userName or password... </mat-error>
+  <button
+    mat-flat-button
+    #submitButton
+    class="buttons"
+    type="submit"
+    color="primary"
+  >
+    Log in
+  </button>
+</form>
+<!-- 
+<pre>
+   User Name Value - {{userName?.value}}
+   Password Value - {{password?.value}}
+   login value - {{loginForm.value}}
+   login valid - {{loginForm.valid}}
+   login errors - {{loginForm.errors}}
+   login controls - {{loginForm.controls}}
+   login userName error - {{loginForm.controls['userName'].errors}}
+   login userName touched - {{loginForm.controls['userName'].touched}}
+   login userName dirty - {{loginForm.controls['userName'].dirty}}
+   login userName pristine - {{loginForm.controls['userName'].pristine}}
+   login userName valid - {{loginForm.controls['userName'].valid}}
+   login userName  status - {{loginForm.controls['userName'].status}}
+   login userName  statuschanges - {{loginForm.controls['userName'].statusChanges | async}}
+   login userName  value changes - {{loginForm.controls['userName'].valueChanges | async}}
+   login userName  errors - {{loginForm.controls['userName'].errors | json}}
+   login userName required - {{loginForm.controls['userName'].hasError('required')}}
+   login userName haserror - {{loginForm.controls['userName'].hasError('userName')}}
+   login userName minlength - {{loginForm.controls['userName'].hasError('minlength')}}
+   login userName maxlength - {{loginForm.controls['userName'].hasError('maxlength')}}
+   login userName pattern - {{loginForm.controls['userName'].hasError('pattern')}}
+</pre> -->

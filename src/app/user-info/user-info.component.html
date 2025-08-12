@@ -1,0 +1,42 @@
+<app-page-header
+    pageTitle="User Information"
+    (newProject)="gotoNewProject()"            
+(projectList)="gotoProjectList()"
+></app-page-header>
+<mat-card>
+<div class="backdrop">
+    <div>
+        <h2>Update Personal Information - {{user?.userName}}</h2>
+        <form [formGroup]="userInfoForm" (keyup.enter)="updateUserInfo()" (ngSubmit)="updateUserInfo()">
+            <div class="form-row">
+                <mat-form-field class="form-field">
+                    <input matInput placeholder="First Name" formControlName="firstName" type="text">
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <input matInput placeholder="Last Name" formControlName="lastName" type="text">
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <input matInput placeholder="Email" formControlName="email" type="email">
+                </mat-form-field>
+            </div>
+            <div class="form-row">
+                <mat-form-field class="form-field">
+                    <input matInput placeholder="Phone" formControlName="phone" type="tel">
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <mat-select formControlName="title">
+                    <mat-option *ngFor="let title of titles" [value]="title">{{ title }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <div class="dialog-content">
+                    <a class="change-password-link" (click)="gotoChangePassword()">Change Password</a>                    
+                </div>
+            </div>    
+            <div class="button-row">
+            <button mat-button type="submit" [disabled]="!userInfoForm.valid" (click)="updateUserInfo()">Save Changes</button>
+              <button mat-button type="button" (click)="cancel()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+</mat-card>

@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Change Confirmation</h2>
+<div mat-dialog-content>
+    <p>Changes have been made but not saved.  Are you sure you want to cancel and lose your changes?</p>
+</div>
+<mat-dialog-actions align="end">
+    <button type="button" mat-raised-button [mat-dialog-close]="true" (click)="yesCancel()">
+      Yes
+    </button>
+    <button
+      color="primary"
+      type="button"
+      mat-raised-button (click)="noCancel()">
+      No
+    </button>
+  </mat-dialog-actions>
+

@@ -1,0 +1,14 @@
+        <app-page-header
+            pageTitle=""
+></app-page-header>
+<mat-card>
+<div class="backdrop">
+  <div class="form">
+    <app-login-form
+      [loginFailed]="loginFailed"
+      (submitted)="onSubmit($event)"
+    ></app-login-form>
+  </div>
+</div>
+</mat-card>
+  

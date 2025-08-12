@@ -1,0 +1,29 @@
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+}
+
+.login-field {
+  width: 100%;
+}
+
+.forget-password {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.buttons {
+  margin-top: 1rem;
+  display: flex;
+}
+
+.test-user-list {
+  font-size: 10px;
+}
+
+.shift-right {
+  right: 1.15rem;
+}
+

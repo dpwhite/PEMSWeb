@@ -1,0 +1,147 @@
+<h2>Purchase Order Number: # {{poNumber}}</h2>
+<form [formGroup]="projectForm" class="project-form">
+    <!-- First Row -->
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Sales Order Number</mat-label>
+        <input matInput formControlName="salesOrderNumber" />
+      </mat-form-field>
+      <mat-error *ngIf="salesOrderNumber?.touched && salesOrderNumber?.invalid">
+        {{ salesOrderNumber ? getErrorMessage('salesOrderNumber') : '' }}
+      </mat-error>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Quote Number</mat-label>
+        <input matInput formControlName="quoteNumber" />
+      </mat-form-field>
+      <mat-error *ngIf="quoteNumber?.touched && quoteNumber?.invalid">
+        {{ quoteNumber ? getErrorMessage('quoteNumber') : '' }}
+      </mat-error>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Internal Project Name</mat-label>
+        <input matInput formControlName="internalProjectName" />
+      </mat-form-field>
+      <mat-error *ngIf="internalProjectName?.touched && internalProjectName?.invalid">
+        {{ internalProjectName ? getErrorMessage('internalProjectName') : '' }}
+      </mat-error>
+    </div>    
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Name</mat-label>
+        <input matInput formControlName="projectName" />
+      </mat-form-field>
+      <mat-error *ngIf="projectName?.touched && projectName?.invalid">
+        {{ projectName ? getErrorMessage('projectName') : '' }} 
+      </mat-error>
+    </div>
+    <!-- Second Row -->
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Account Manager</mat-label>
+        <mat-select formControlName="accountManager" (selectionChange)="onAccountManagerSelected($event)">
+          <mat-option *ngFor="let mgr of accountManagers" [value]="mgr.key">
+            {{mgr.value}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-error *ngIf="projectForm.get('accountManager')?.touched && projectForm.get('accountManager')?.invalid">
+        {{ projectForm.get('accountManager')?.value ? getErrorMessage('accountManager') : '' }}
+      </mat-error>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Outside Sales</mat-label>
+        <mat-select formControlName="salesManager" (selectionChange)="onSalesManagerSelected($event)">
+          <mat-option *ngFor="let salesManager of salesManagers" [value]="salesManager.key">
+            {{ salesManager.value }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-error *ngIf="salesManager?.touched && salesManager?.invalid">
+        {{ salesManager ? getErrorMessage('salesManager') : '' }} 
+      </mat-error>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Manager</mat-label>
+        <mat-select formControlName="projectManager" (selectionChange)="onProjectManagerSelected($event)">
+          <mat-option *ngFor="let projectManager of projectManagers" [value]="projectManager.key">
+            {{ projectManager.value }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Owner</mat-label>
+        <input matInput formControlName="projectOwner" />
+      </mat-form-field>
+    </div>    
+    <!-- Third Row -->
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Start Date</mat-label>
+        <input matInput [matDatepicker]="startDatePicker" formControlName="startDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #startDatePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Completion Date</mat-label>
+        <input matInput [matDatepicker]="completionDatePicker" formControlName="completionDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="completionDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #completionDatePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Type</mat-label>
+        <mat-select formControlName="projectType">
+          <mat-option *ngFor="let type of projectTypes" [value]="type">{{ type }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form-field" style="grid-column: span 1;">
+      <mat-form-field>
+        <mat-label>Project Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let status of projectStatus" [value]="status">{{ status }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+     <!-- Fourth Row -->
+    <div class="form-field" style="grid-column: span 2;">
+      <mat-form-field>
+        <mat-label>Project Description</mat-label>
+        <textarea matInput formControlName="description"></textarea>
+      </mat-form-field>
+    </div>
+     <div class="materials-container" style="grid-column: span 2;">
+      <mat-label>Materials Provided</mat-label>
+      <div class="materials-list">
+        <mat-checkbox
+          *ngFor="let material of materials"
+          [checked]="material.checked"
+          (change)="onMaterialChange(material, $event.checked)"
+        >
+          {{ material.name }}
+        </mat-checkbox>
+        <div *ngIf="otherMaterialChecked" class="other-material">
+          <mat-form-field>
+            <mat-label>Other Material</mat-label>
+            <input matInput formControlName="otherMaterial" />
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+   
+
+  </form>
+
+<div class="button-row">
+  <button class="form-field" mat-raised-button type="submit" (click)="onSubmit()">Save</button>
+  <button mat-button type="button" [disabled]="!projectForm.valid" (click)="cancel()">Cancel</button></div>

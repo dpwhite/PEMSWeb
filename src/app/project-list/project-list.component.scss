@@ -1,0 +1,26 @@
+.panel-content-row {
+      display: flex;
+      gap: 5px; /* Add some space between the input and button */
+      width: 100px;
+    }
+
+    
+.filter-input {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: wrap; 
+}
+
+.mat-sort-header-content {
+  width: 200px;
+}
+
+::ng-deep .mat-mdc-form-field-flex {
+  width: 175px !important;
+  height: 40px !important;
+}
+
+.container {
+  width: 100vw;
+}

@@ -1,0 +1,38 @@
+.Details {
+   //width: 1400px;
+    margin: 10px;
+    padding: 10px;
+    //height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    //height: auto;
+    margin: 50px auto;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 1200px;
+    //height: 275px;
+    //display: flex;
+    //flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #f0f0f0;
+    box-shadow: 5px 5px 5px #888888;
+}
+
+.Tasks {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #f0f0f0;
+    box-shadow: 5px 5px 5px #888888;
+}

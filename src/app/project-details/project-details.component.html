@@ -1,0 +1,32 @@
+<app-page-header
+pageTitle="Project Details"
+(newProject)="gotoNewProject()"
+(projectList)="gotoProjectList()"
+></app-page-header>
+    <mat-tab-group>
+        <mat-tab label="Details">
+            <div class="Details">
+                <app-details></app-details>
+            </div>                
+        </mat-tab>
+        <mat-tab label="Tasks">
+            <div class="Tasks">
+                <app-tasks></app-tasks>
+            </div>
+        </mat-tab>
+        <mat-tab label="Client Information" [disabled]="true">
+            <p>Client Information content goes here.</p>
+        </mat-tab>
+        <mat-tab label="Vendor Information" [disabled]="true">
+            <p>Vendor Information content goes here.</p>
+        </mat-tab>
+        <mat-tab label="Comments" [disabled]="true">
+            <p>Comments content goes here.</p>
+        </mat-tab>
+        <mat-tab label="Documents" [disabled]="true">
+            <p>Documents content goes here.</p>
+        </mat-tab>
+        <mat-tab label="Financials" [disabled]="true">
+            <p>Financials content goes here.</p>
+        </mat-tab>
+    </mat-tab-group>

@@ -1,0 +1,37 @@
+.user-button {
+    float: right;
+    font-size:16px;
+    vertical-align: middle;
+    color: rgb(255, 255, 255);    
+    margin-left: auto; /* Pushes the button to the far right */
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #C60E3B 0%, #061F5C 100%);
+    width: 100% !important;
+  }
+
+  .menu-button {
+    background-color: white;
+    color: black;
+  }
+
+  .text-color {
+    color: white;
+  }
+
+.user-info {
+    position: absolute;
+    top: 100%;
+    left: 25%;
+    transform: translateX(-50%);
+    background-color: #000000;
+    padding: -50px -50px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    z-index: 10000; /* Ensure it appears above other elements */
+}

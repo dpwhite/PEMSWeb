@@ -1,0 +1,26 @@
+<mat-toolbar class="page-header">
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+    <h1 class="text-color">
+       <button  mat-raised-button  type="button" (click)="newProject.emit()">New Project</button> {{ pageTitle }}
+    </h1>
+    <mat-menu #menu="matMenu" class="menu" [overlapTrigger]="false">
+        <!-- <button mat-menu-item (click)="newProject.emit()">
+            <mat-icon>
+                open_in_new
+            </mat-icon>
+            New Project
+        </button> -->
+        <button mat-menu-item (click)="projectList.emit()">
+            <mat-icon>
+                view_comfy_alt
+            </mat-icon>
+            Project List
+        </button>       
+    </mat-menu>
+    <button mat-icon-button type="button" class="user-button" (click)="gotoUserInfo()" (mouseover)="showUserInfo = true" (mouseout)="showUserInfo = false">
+        <span class="user-info" *ngIf="showUserInfo">{{user?.userName}}</span>
+        <mat-icon>person</mat-icon>
+    </button>
+</mat-toolbar>

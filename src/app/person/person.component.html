@@ -1,0 +1,47 @@
+<div class="backdrop">
+<h2>Add New Manager</h2>
+    <form [formGroup]="userInfoForm" (keyup.enter)="updateUserInfo()" (ngSubmit)="updateUserInfo()">
+            <div class="form-row">
+                <mat-form-field class="form-field">
+                    <mat-label>First Name</mat-label>
+                    <input matInput formControlName="firstName" type="text">
+                    <mat-error *ngIf="userInfoForm.get('firstName')?.invalid && firstName?.touched">
+                        First Name is required.
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <mat-label>Last Name</mat-label>
+                    <input matInput formControlName="lastName" type="text">
+                    <mat-error *ngIf="lastName?.invalid && lastName?.touched">
+                        Last Name is required.
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="email" type="email">
+                    <mat-error *ngIf="email?.invalid && email?.touched">
+                        Please enter a valid email address.
+                    </mat-error>
+                    <mat-error *ngIf="email?.hasError('required') && email?.touched">
+                        Email is required.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="form-row">
+                <mat-form-field class="form-field">
+                    <mat-label>Phone</mat-label>
+                    <input matInput formControlName="phone" type="tel">
+                </mat-form-field>
+                <mat-form-field class="form-field">
+                    <mat-label>Title</mat-label>
+                    <mat-select formControlName="title">
+                    <mat-option *ngFor="let title of titles" [value]="title">{{ title }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>    
+            <div class="button-row">
+            <button mat-button type="submit" [disabled]="!userInfoForm.valid">Save Changes</button>
+              <button mat-button type="button" (click)="cancel()">Cancel</button>
+            </div>
+        </form>
+        </div>

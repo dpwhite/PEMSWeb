@@ -1,0 +1,59 @@
+
+.child {
+    justify-content: space-between;
+    margin-top: 20px;
+    width: 350px; 
+  }
+
+  .parent {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 20px;
+    align-items: flex-start;
+    gap: 100px;
+    justify-content: space-evenly;
+  }
+
+  .new-project-field {
+    width: 500px;
+    flex-grow: 1; /* Make fields in the same row take equal space */
+  }
+
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Add spacing between rows */
+  }
+  
+  .form-row {
+    display: flex;
+    gap: 16px; /* Add spacing between fields in the same row */
+  }
+  
+  .full-width {
+    flex: 1 1 100%; /* Ensure the row spans the full width */
+  }
+
+  .row-one {
+    width: 1000px;
+  }
+
+  .row-two {
+    width: 1000px;
+  }
+
+  .row-three {
+    width: 1000px;
+  }
+
+  .row-four {
+   width: 1000px;
+  }
+
+  .button-row {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 16px; /* Add spacing between buttons */
+    margin-top: 16px; /* Optional: Add spacing above the button row */
+  }

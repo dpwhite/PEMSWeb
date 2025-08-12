@@ -1,0 +1,7 @@
+        <app-page-header
+            pageTitle=""
+        (projectList)="gotoProjectList()"
+></app-page-header>
+<div class="new-project">
+        <app-new-project-form (projectCreated)="onProjectCreated($event)"></app-new-project-form>
+</div>

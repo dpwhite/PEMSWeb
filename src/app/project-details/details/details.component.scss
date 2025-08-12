@@ -1,0 +1,57 @@
+.details-form {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// .child {
+//     //display: flex;
+//     //justify-content: space-between;
+//     //margin-top: 20px;
+//     border: 1px solid black
+// }
+
+
+.project-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    grid-template-rows: repeat(3, auto); /* 3 rows with automatic height */
+    gap: 16px; /* Spacing between grid items */
+}
+  
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+  
+.child {
+    margin-top: 20px;
+    flex-grow: 2;
+}
+  
+.materials-container {
+    grid-column: span 2; /* Span 2 columns in the grid */
+}
+  
+.materials-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px; /* Add spacing between checkboxes */
+}
+
+mat-checkbox {
+    margin-right: 16px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 16px; /* Add spacing between buttons */
+    margin-top: 16px; /* Optional: Add spacing above the button row */
+  }
+
+  mat-error {
+    font-size: small;
+    text-align: left;
+  }
